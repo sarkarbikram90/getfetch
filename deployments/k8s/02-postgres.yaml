@@ -24,7 +24,10 @@ spec:
             - name: POSTGRES_USER
               value: postgres
             - name: POSTGRES_PASSWORD
-              value: postgrespassword
+              valueFrom:
+                secretKeyRef:
+                  name: getfetch-postgres-auth
+                  key: POSTGRES_PASSWORD
             - name: POSTGRES_DB
               value: getfetch
           resources:
